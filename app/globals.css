@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: rgba(255, 255, 255, 0.92);
+  --card-foreground: #0f172a;
+  --border: rgba(15, 23, 42, 0.1);
+  --border-highlight: rgba(124, 58, 237, 0.4);
+  --accent-glow: rgba(124, 58, 237, 0.1);
+  --accent-cyan-glow: rgba(6, 182, 212, 0.1);
+}
+
+.dark {
+  --background: #090a0f;
+  --foreground: #f8fafc;
+  --card: rgba(18, 20, 29, 0.75);
+  --card-foreground: #f8fafc;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-highlight: rgba(139, 92, 246, 0.4);
+  --accent-glow: rgba(139, 92, 246, 0.2);
+  --accent-cyan-glow: rgba(6, 182, 212, 0.15);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom modern scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.6);
+}
+
+/* Glassmorphism card utilities */
+.glass-panel {
+  background: var(--card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  border-color: var(--border-highlight);
+  box-shadow: 0 10px 30px var(--accent-glow);
+  transform: translateY(-2px);
+}
+
+/* Cyber mesh grid background */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+}
+
+/* Selection highlight */
+::selection {
+  background: rgba(139, 92, 246, 0.35);
+  color: #ffffff;
+}
